@@ -685,10 +685,10 @@
     <!-- САЙДБАР -->
     <aside class="sidebar">
         <div class="sidebar-tabs">
-            <button type="button" class="sidebar-tab active" data-tab="daily">📂 Повседневные <span>0</span></button>
-            <button type="button" class="sidebar-tab" data-tab="required">📌 Обязательные <span>0</span></button>
-            <button type="button" class="sidebar-tab" data-tab="important">❗ Важные <span>0</span></button>
             <button type="button" class="sidebar-tab" data-tab="main">⭐ Главные <span>0</span></button>
+            <button type="button" class="sidebar-tab" data-tab="important">❗ Важные <span>0</span></button>
+            <button type="button" class="sidebar-tab" data-tab="required">📌 Обязательные <span>0</span></button>
+            <button type="button" class="sidebar-tab active" data-tab="daily">📂 Повседневные <span>0</span></button>
         </div>
         <ul class="block-list" id="blockList"></ul>
         <div class="sidebar-footer">
@@ -726,7 +726,7 @@
     (function() {
         const STORAGE_KEY = 'todo_blocks_sidebar_v7';
 
-        // Блок: { id, title, date, category: 'daily'|'main', tasks: [ { id, text, done, time, duration } ] }
+        // Блок: { id, title, date, category: 'main'|'important'|'required'|'daily', tasks: [ { id, text, done, time, duration } ] }
         let blocks = [];
         let activeBlockId = null;
         let activeTab = 'daily';
@@ -765,9 +765,9 @@
             }
             const today = new Date().toISOString().split('T')[0];
             blocks = [
-                { id: Date.now() + 1, title: 'Планы на неделю', date: today, tasks: [ { id: Date.now() + 10, text: 'спланировать задачи', done: false, time: '09:00', duration: 30 } ] },
-                { id: Date.now() + 2, title: 'Важные дела', date: today, tasks: [ { id: Date.now() + 20, text: 'написать код', done: false, time: '10:00', duration: 60 } ] },
-                { id: Date.now() + 3, title: 'Встречи', date: today, tasks: [ { id: Date.now() + 30, text: 'команда', done: false, time: '14:30', duration: 45 } ] }
+                { id: Date.now() + 1, title: 'Планы на неделю', date: today, category: 'daily', tasks: [ { id: Date.now() + 10, text: 'Спланировать задачи', done: false, time: '09:00', duration: 30 } ] },
+                { id: Date.now() + 2, title: 'Важные дела', date: today, category: 'important', tasks: [ { id: Date.now() + 20, text: 'Написать код', done: false, time: '10:00', duration: 60 } ] },
+                { id: Date.now() + 3, title: 'Встречи', date: today, category: 'required', tasks: [ { id: Date.now() + 30, text: 'Команда', done: false, time: '14:30', duration: 45 } ] }
             ];
         }
 
